@@ -1,0 +1,45 @@
+{
+  "name": "gestao-ad",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H localhost -p 3001",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "dev:teste": "node scripts/dev-teste.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:gerar": "drizzle-kit generate",
+    "db:migrar": "node scripts/migrar.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@electric-sql/pglite": "^0.6.4",
+    "docx": "^9.24.0",
+    "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.98.0",
+    "next": "16.5.3",
+    "pdfmake": "^0.3.17",
+    "pg": "^8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "write-excel-file": "^4.1.24",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^24.19.5",
+    "@types/pdfmake": "^0.3.6",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

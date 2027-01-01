@@ -1,0 +1,30 @@
+# Sistema, banco e endereço seguro (HTTPS) em um só servidor. Os valores vêm do arquivo .env.
+services:
+  banco:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gestaoad
+      POSTGRES_DB: gestaoad
+      POSTGRES_PASSWORD: ${BANCO_SENHA:?defina BANCO_SENHA no arquivo .env}
+    volumes: ["banco:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U gestaoad"], interval: 5s, retries: 12 }
+  sistema:
+    build: .
+    restart: unless-stopped
+    depends_on: { banco: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: postgresql://gestaoad:${BANCO_SENHA}@banco:5432/gestaoad
+      CODIGO_INSTALACAO: ${CODIGO_INSTALACAO:?defina CODIGO_INSTALACAO no arquivo .env}
+      BACKUP_DIR: /copias
+      BACKUP_SENHA: ${BACKUP_SENHA:?defina BACKUP_SENHA no arquivo .env}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes: ["copias:/copias"]
+  entrada:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [sistema]
+    command: caddy reverse-proxy --from ${DOMINIO:?defina DOMINIO no arquivo .env} --to sistema:3000
+    ports: ["80:80", "443:443"]
+    volumes: ["certificados:/data"]
+volumes: { banco: {}, copias: {}, certificados: {} }

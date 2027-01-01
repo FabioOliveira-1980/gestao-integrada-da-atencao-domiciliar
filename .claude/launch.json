@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "gestao-ad", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "sistema", "run", "dev"], "port": 3001 },
+    { "name": "gestao-ad-teste", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "sistema", "run", "dev:teste"], "port": 3100 }
+  ]
+}
