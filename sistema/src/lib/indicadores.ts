@@ -157,9 +157,6 @@ export const SUGESTOES_PALIATIVOS = sugerir(AREAS[1], [
   ["Planos de cuidados paliativos elaborados", "Planos novos concluídos no mês. Revisões não contam.", 0],
   ["Reuniões familiares realizadas", "Reuniões da equipe com familiares de pacientes em cuidados paliativos no mês.", 0],
   ["Capacitações em cuidados paliativos", "Capacitações sobre o tema realizadas no mês, para equipe ou cuidadores.", 0],
-  ["Pacientes com sintomas reavaliados", "Pacientes em cuidados paliativos com pelo menos uma reavaliação de sintomas registrada no mês.", 0],
-  ["Planejamentos antecipados registrados", "Planejamentos antecipados de cuidados registrados no prontuário no mês.", 0],
-  ["Óbitos no local de preferência", "Óbitos do mês em que o local foi o escolhido e registrado antes pelo paciente ou família.", 0],
 ]);
 
 export const SUGESTOES: Sugestao[] = [...sugerir(AREAS[0], [
